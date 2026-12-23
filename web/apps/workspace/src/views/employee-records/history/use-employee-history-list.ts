@@ -16,6 +16,7 @@ import { $t } from '#/locales';
 import { useResourceTable } from '#/shared/resource-table';
 import { useAuthStore } from '#/store';
 
+import { isInScope, useEmployeeRecords } from '../store';
 import { createEmployeeHistoryIndexQuery } from './query';
 import {
   createEmployeeHistoryTableColumns,
@@ -30,6 +31,26 @@ export function useEmployeeHistoryList() {
   const authStore = useAuthStore();
   const { hasAccessByCodes } = useAccess();
   const router = useRouter();
+  const { viewRole } = useEmployeeRecords();
+
+  /** Danh sách chỉ gồm hồ sơ trong phạm vi vai trò đang xem thử. */
+  const scopedResource = {
+    ...usersResource,
+    getAll: async (query: UserIndexQuery) => {
+      const page = await usersResource.getAll(query);
+      const items = page.items.filter((user) =>
+        isInScope(user, viewRole.value),
+      );
+      return {
+        ...page,
+        items,
+        pagination:
+          items.length === page.items.length
+            ? page.pagination
+            : { ...page.pagination, has_next: false, total: items.length },
+      };
+    },
+  };
 
   const [UserDetailModal, userDetailModalApi] = useVbenModal({
     connectedComponent: UserModalComponent,
@@ -51,14 +72,16 @@ export function useEmployeeHistoryList() {
     gridOptions: {
       border: true,
       columns: createEmployeeHistoryTableColumns({
-        hasAccessByCodes,
+        hasAccessByCodes: (codes) =>
+          hasAccessByCodes(codes) &&
+          (viewRole.value === 'hr' || codes.includes('users.view')),
         onAction: handleTableAction,
       }),
       rowConfig: {
         keyField: 'id',
       },
     },
-    resource: usersResource,
+    resource: scopedResource,
     tableTitle: $t('employeeHistory.listTitle'),
   });
 

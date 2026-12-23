@@ -39,7 +39,8 @@ let personalTaskListsStore = [...mockPersonalTaskLists];
 let absenceRequestsStore = [...mockAbsenceRequests];
 let facilityResourcesStore = [...mockFacilityResources];
 let organizationsStore = [...mockOrganizations];
-let usersStore = [...mockUsers];
+/** Dùng chung mảng với `mockUsers` để màn Hồ sơ nhân sự và Tuyển dụng thêm/sửa trực tiếp. */
+const usersStore = mockUsers;
 let workShiftsStore = [...mockWorkShifts];
 let workUserShiftsStore = [...mockWorkUserShifts];
 let schedulesStore = [...mockSchedules];
@@ -455,11 +456,14 @@ function resolveMockResponse(
       const u = findById(usersStore, id);
       const payload =
         typeof config.data === 'string' ? JSON.parse(config.data) : config.data;
-      Object.assign(u, payload, { updated_at: new Date().toISOString() });
+      const { profile, ...account } = payload;
+      Object.assign(u, account, { updated_at: new Date().toISOString() });
+      if (u.profile && profile) Object.assign(u.profile, profile);
       return success(config, u);
     }
     if (method === 'DELETE') {
-      usersStore = usersStore.filter((u) => u.id !== id);
+      const index = usersStore.findIndex((u) => u.id === id);
+      if (index !== -1) usersStore.splice(index, 1);
       return success(config, undefined, 204);
     }
   }

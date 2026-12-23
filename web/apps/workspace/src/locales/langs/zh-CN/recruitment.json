@@ -1,0 +1,9 @@
+{
+  "routeTitle": "招聘",
+  "menu": {
+    "candidates": "候选人",
+    "interviews": "面试安排",
+    "approvals": "审批",
+    "probation": "试用期"
+  }
+}

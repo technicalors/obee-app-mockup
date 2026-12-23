@@ -1,23 +1,34 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
 import { IconifyIcon } from '@vben/icons';
 
-import { Button, Spin } from 'ant-design-vue';
+import { Button, Result, Spin } from 'ant-design-vue';
 
 import { $t } from '#/locales';
 
+import ViewRoleSelect from '../components/ViewRoleSelect.vue';
+import { isInScope, useEmployeeRecords } from '../store';
 import EmployeeRecordCard from './employee-record-card.vue';
 import EmployeeSummaryCard from './employee-summary-card.vue';
 import { useEmployeeHistoryPage } from './use-employee-history-page';
+
+// Nhân sự đang thử việc do màn Tuyển dụng tạo ra, cần nạp trước khi hiển thị.
+import '#/views/recruitment/store';
 
 const route = useRoute();
 const router = useRouter();
 
 const { clearUser, isLoading, selectUser, selectedUser } =
   useEmployeeHistoryPage();
+const { viewRole } = useEmployeeRecords();
+const inScope = computed(
+  () =>
+    selectedUser.value !== null &&
+    isInScope(selectedUser.value, viewRole.value),
+);
 
 async function syncUserFromRoute(): Promise<void> {
   const userId = route.params.user;
@@ -47,9 +58,24 @@ function goBack(): void {
 <template>
   <Page auto-content-height content-class="overflow-auto">
     <div class="employee-history-page">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <Button size="small" @click="goBack">
+          <template #icon>
+            <IconifyIcon icon="lucide:arrow-left" class="size-3.5" />
+          </template>
+          {{ $t('employeeHistory.actions.backToList') }}
+        </Button>
+        <ViewRoleSelect />
+      </div>
       <Spin :spinning="isLoading" class="block">
+        <Result
+          v-if="selectedUser && !inScope"
+          status="403"
+          title="Không có quyền xem hồ sơ này"
+          sub-title="Hồ sơ nằm ngoài phạm vi của vai trò đang chọn."
+        />
         <div
-          v-if="selectedUser"
+          v-else-if="selectedUser"
           class="employee-history-layout"
           data-testid="employee-history-layout"
         >
@@ -57,7 +83,10 @@ function goBack(): void {
             :user="selectedUser"
             @avatar-updated="selectedUser = $event"
           />
-          <EmployeeRecordCard :user="selectedUser" />
+          <EmployeeRecordCard
+            :user="selectedUser"
+            @updated="selectUser(selectedUser.id)"
+          />
         </div>
 
         <div

@@ -36,6 +36,7 @@ describe('createEmployeeHistoryTableColumns', () => {
       'employeeHistory.columns.position',
       'employeeHistory.columns.joinedAt',
       'employeeHistory.columns.startingDate',
+      'Giai đoạn làm việc',
       'employeeHistory.columns.actions',
     ]);
   });

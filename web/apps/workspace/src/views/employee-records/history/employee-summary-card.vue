@@ -13,6 +13,8 @@ import { $t } from '#/locales';
 import { showRequestError } from '#/shared/request-feedback';
 import { getUserAvatarSource } from '#/views/users/avatar';
 
+import { currentStage, STAGE_META } from '../store';
+
 const props = defineProps<{ user: User }>();
 
 const emit = defineEmits<{
@@ -113,6 +115,15 @@ async function handleAvatarChange(event: Event): Promise<void> {
               : $t('employeeHistory.status.inactive')
           }}
         </Tag>
+        <Tag :bordered="false" :color="STAGE_META[currentStage(user.id)].color">
+          {{ STAGE_META[currentStage(user.id)].text }}
+        </Tag>
+        <p
+          v-if="currentStage(user.id) === 'resigned'"
+          class="mb-0 mt-1 text-xs text-muted-foreground"
+        >
+          Tài khoản chỉ còn quyền xem
+        </p>
       </div>
     </div>
 

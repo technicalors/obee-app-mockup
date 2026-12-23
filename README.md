@@ -40,12 +40,19 @@ pnpm dev
 - Gửi tin nhắn tức thời, thả reaction emoji, trích dẫn trả lời, danh sách thành viên nhóm.
 
 ### 4. Hồ sơ nhân sự (`/employee-records`)
-- **Lịch sử nhân sự (`/employee-records/history`)**: Danh sách nhân viên, thông tin mã nhân sự, phòng ban, vị trí, ngày gia nhập.
-- **Chi tiết nhân sự (`/employee-records/history/:user`)**: Hồ sơ lý lịch, hợp đồng, chức vụ, bảo hiểm.
+- **Lịch sử nhân sự (`/employee-records/history`)**: Danh sách nhân viên, thông tin mã nhân sự, phòng ban, vị trí, ngày gia nhập, giai đoạn làm việc; HR tạo hồ sơ. Chọn vai trò ở góc trên để xem thử phạm vi của HR, CEO, Trưởng bộ phận, Nhân viên.
+- **Chi tiết nhân sự (`/employee-records/history/:user`)**: Thông tin cá nhân, giai đoạn làm việc, quá trình công tác, học tập, thành tích, ghi chép nhân sự và lịch sử thay đổi.
 - **Đánh giá (`/employee-records/evaluation`)**: Đánh giá hiệu suất nhân viên định kỳ.
 - **Kỹ năng (`/employee-records/skills`)**: Quản lý ma trận năng lực và kỹ năng chuyên môn.
 
-### 5. Dữ liệu nền tảng (`/master-data`)
+### 5. Tuyển dụng (`/recruitment`)
+- **Hồ sơ ứng viên (`/recruitment/candidates`)**: Tiếp nhận ứng viên, cảnh báo trùng, phiếu phỏng vấn, theo dõi trạng thái và lịch sử xử lý.
+- **Lịch phỏng vấn (`/recruitment/interviews`)**: Lập lịch nhiều ứng viên, xác nhận tham gia, điều chỉnh, chuyển phòng ban, chấm điểm và chọn ứng viên.
+- **Phê duyệt (`/recruitment/approvals`)**: Sàng lọc hồ sơ, duyệt kết quả phỏng vấn (CTO hoặc CFO, CEO) và đánh giá thử việc.
+- **Thử việc (`/recruitment/probation`)**: Lịch thử việc, đánh giá, đổi vị trí, chuyển chính thức hoặc nghỉ việc.
+- Dữ liệu trở về ban đầu khi tải lại trang. Nút nét đứt "Giả lập" thay cho mốc thời gian mà hệ thống tự xử lý.
+
+### 6. Dữ liệu nền tảng (`/master-data`)
 - **Cơ cấu tổ chức (`/master-data/organizations`)**: Quản lý các cấp tổ chức (Công ty, Khối, Phòng ban, Đội nhóm), sơ đồ cây phân cấp và biểu đồ tương tác D3 Organization Graph.
 - **Người dùng (`/master-data/users`)**: Quản trị tài khoản, phân bổ tổ chức, vị trí công tác, vai trò và trạng thái tài khoản.
 - **Vị trí công tác (`/master-data/positions`)**: Danh mục chức danh chuyên môn trong doanh nghiệp.
@@ -53,10 +60,10 @@ pnpm dev
 - **Tài nguyên cơ sở vật chất (`/master-data/facility-resources`)**: Quản lý phòng họp và trang thiết bị dùng chung (máy chiếu, mic, thiết bị hội nghị).
 - **Điểm chấm công (`/master-data/attendance-locations`)**: Thiết lập vị trí chấm công với bản đồ Mapbox, vòng tròn bán kính GPS, dải IP cho phép.
 
-### 6. Quản trị hệ thống (`/system`)
+### 7. Quản trị hệ thống (`/system`)
 - **Nhật ký thao tác (`/system/http-mutation-logs`)**: Audit log ghi nhận mọi thay đổi dữ liệu của hệ thống, mã lỗi, người thực hiện, thời gian và xem chi tiết Markdown.
 
-### 7. Trung tâm thông báo (`/notifications`)
+### 8. Trung tâm thông báo (`/notifications`)
 - Danh sách thông báo hệ thống, chi tiết thông báo dạng drawer, đánh dấu đã đọc.
 
 ## Cấu trúc

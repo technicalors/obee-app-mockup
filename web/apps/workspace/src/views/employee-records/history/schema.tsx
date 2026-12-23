@@ -4,6 +4,8 @@ import type { User } from '#/api';
 
 import { $t } from '#/locales';
 
+import { currentStage, STAGE_META } from '../store';
+
 export type EmployeeHistoryTableAction = 'delete' | 'detail' | 'edit';
 
 export interface EmployeeHistoryTableActions {
@@ -83,6 +85,11 @@ export function createEmployeeHistoryTableColumns(
       formatter: ({ row }) => row.profile?.starting_date ?? notProvided,
       minWidth: 140,
       title: $t('employeeHistory.columns.startingDate'),
+    },
+    {
+      formatter: ({ row }) => STAGE_META[currentStage(row.id)].text,
+      minWidth: 140,
+      title: 'Giai đoạn làm việc',
     },
     {
       align: 'center',

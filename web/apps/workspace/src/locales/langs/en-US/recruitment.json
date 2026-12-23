@@ -1,0 +1,9 @@
+{
+  "routeTitle": "Recruitment",
+  "menu": {
+    "candidates": "Candidates",
+    "interviews": "Interviews",
+    "approvals": "Approvals",
+    "probation": "Probation"
+  }
+}
